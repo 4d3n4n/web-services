@@ -1,0 +1,16 @@
+{
+  "realm": "capteurs",
+  "enabled": true,
+  "roles": {"realm": [{"name": "ADMIN"}]},
+  "clients": [{
+    "clientId": "capteurs-api", "enabled": true, "publicClient": true,
+    "directAccessGrantsEnabled": true, "standardFlowEnabled": false,
+    "protocol": "openid-connect",
+    "protocolMappers": [{"name": "audience-capteurs", "protocol": "openid-connect", "protocolMapper": "oidc-audience-mapper", "config": {"included.client.audience": "capteurs-api", "access.token.claim": "true", "id.token.claim": "false"}}]
+  }],
+  "users": [
+    {"username": "alice", "enabled": true, "credentials": [{"type": "password", "value": "alice", "temporary": false}]},
+    {"username": "bob", "enabled": true, "credentials": [{"type": "password", "value": "bob", "temporary": false}]},
+    {"username": "admin-api", "enabled": true, "realmRoles": ["ADMIN"], "credentials": [{"type": "password", "value": "admin-api", "temporary": false}]}
+  ]
+}

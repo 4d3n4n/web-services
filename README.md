@@ -48,3 +48,7 @@ curl -i -X POST http://localhost:8088/api/produits/1/decrements-stock \
 ```
 
 Cette application est un exercice local : elle ne met pas en place d'authentification ni d'autorisation. Ne pas l'exposer publiquement telle quelle.
+
+## Atelier du cours : gestion des capteurs
+
+L'atelier 1 demandé dans le support de cours se trouve dans le dossier [atelier-capteurs](atelier-capteurs/README.md).

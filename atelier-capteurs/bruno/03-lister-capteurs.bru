@@ -1,0 +1,10 @@
+meta {
+  name: Lister les capteurs
+  type: http
+  seq: 3
+}
+get {
+  url: {{baseUrl}}/api/sensors?limit=10&type=temperature
+  body: none
+  auth: inherit
+}

@@ -1,0 +1,13 @@
+meta {
+  name: Créer un capteur
+  type: http
+  seq: 2
+}
+post {
+  url: {{baseUrl}}/api/sites/{{siteId}}/sensors
+  body: json
+  auth: inherit
+}
+body:json {
+  {"nom":"Température salle 1","type":"temperature","actif":true}
+}

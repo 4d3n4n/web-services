@@ -1,0 +1,16 @@
+meta {
+  name: Modifier un capteur avec ETag
+  type: http
+  seq: 4
+}
+put {
+  url: {{baseUrl}}/api/sites/{{siteId}}/sensors/{{sensorId}}
+  body: json
+  auth: inherit
+}
+headers {
+  If-Match: {{etag}}
+}
+body:json {
+  {"nom":"Température salle 2","type":"temperature","actif":true}
+}

@@ -1,0 +1,13 @@
+meta {
+  name: Créer un site
+  type: http
+  seq: 1
+}
+post {
+  url: {{baseUrl}}/api/sites
+  body: json
+  auth: inherit
+}
+body:json {
+  {"nom":"Campus Paris","ville":"Paris"}
+}
