@@ -1,0 +1,17 @@
+syntax = "proto3";
+package shop.v1;
+option java_package = "fr.ynov.shop.proto.v1";
+option java_multiple_files = true;
+import "common.proto";
+service InventoryService {
+  rpc GetStock(StockRequest) returns (StockLevel);
+  rpc Reserve(StockLine) returns (Reservation);
+  rpc ReserveBatch(ReserveBatchRequest) returns (ReserveBatchResponse);
+  rpc Replenish(stream StockLine) returns (ReplenishSummary);
+}
+message StockRequest { string sku = 1; }
+message StockLevel { string sku = 1; int32 quantity = 2; }
+message Reservation { string sku = 1; int32 quantity = 2; string reservation_id = 3; int32 remaining = 4; }
+message ReserveBatchRequest { repeated StockLine lines = 1; }
+message ReserveBatchResponse { repeated Reservation reservations = 1; }
+message ReplenishSummary { int32 lines = 1; int64 total_units = 2; repeated StockLevel levels = 3; }

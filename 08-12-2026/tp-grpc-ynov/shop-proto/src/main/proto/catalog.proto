@@ -1,0 +1,12 @@
+syntax = "proto3";
+package shop.v1;
+option java_package = "fr.ynov.shop.proto.v1";
+option java_multiple_files = true;
+import "common.proto";
+service CatalogService {
+  rpc GetProduct(ProductRequest) returns (Product);
+  rpc ListProducts(ProductFilter) returns (stream Product);
+}
+message ProductRequest { string sku = 1; }
+message ProductFilter { string category = 1; }
+message Product { string sku = 1; string name = 2; string description = 3; string category = 4; Money price = 5; }
